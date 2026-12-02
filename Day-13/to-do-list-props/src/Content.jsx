@@ -1,20 +1,12 @@
-import { useState } from "react";
+
 import { FaTrashAlt } from "react-icons/fa";
 
 //For React Icons
 //https://www.npmjs.com/package/react-icons
 //https://react-icons.github.io/react-icons/search/#q=Trash
 
-const Content = () => {
-  const [items, setItems] = useState([
-    { id: 1, checked: false, item: "Get some milk" },
-    { id: 2, checked: false, item: "Need Bread" },
-    { id: 3, checked: true, item: "Grab some eggs too" },
-    { id: 4, checked: true, item: "Grab some eggs too" },
-    { id: 5, checked: false, item: "Grab some eggs too" },
-    { id: 6, checked: true, item: "Grab some eggs too" },
-  ]);
-
+const Content = ({items, setItems}) => {
+ 
   const handleCheck = (id) => {
     //console.log(`key : ${id}`);
 
@@ -38,7 +30,10 @@ const Content = () => {
 
   return (
     <main>
-      <ul>
+
+      {/* {  items.length ? true :  false } */}
+
+{items.length ?  (    <ul>
         {items.map((item) => (
           <li className="item" key={item.id}>
             <input
@@ -60,7 +55,11 @@ const Content = () => {
             />
           </li>
         ))}
-      </ul>
+      </ul> )    :  (<p> No Items present in the list </p>) }
+    
+
+
+
     </main>
     // <p style={{color:'grey', textAlign:'center'}}>Hello {handleNameChange()}</p>
   );

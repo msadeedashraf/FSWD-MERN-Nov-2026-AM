@@ -1,9 +1,9 @@
 
 
-const Footer = () => {
+const Footer = ({totalItems}) => {
   return (
     <footer>
-    <h3>4 items in the List </h3>
+    <h3>{totalItems} items in the List </h3>
     </footer>
   )
 }

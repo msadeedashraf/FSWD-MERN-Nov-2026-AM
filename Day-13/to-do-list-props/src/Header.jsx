@@ -1,17 +1,12 @@
 
 
-const Header = () => {
+const Header = ({title}) => {
 
-
-  const myStyle ={
-      backgroundColor:'red',
-      color:'white'
-      }
 
   return (
-    // <header style={myStyle}>
+   
     <header >
-        <h1>To-Do-List</h1>       
+        <h1>{title}</h1>       
 
     </header>
   )
