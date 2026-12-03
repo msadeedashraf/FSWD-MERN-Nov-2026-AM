@@ -14,14 +14,35 @@ function App() {
     { id: 6, checked: true, item: "Grab some eggs too" },
   ]);
 
+  const handleCheck = (id) => {
+    //console.log(`key : ${id}`);
+
+    const listItems = items.map((item) =>
+      item.id === id ? { ...item, checked: !item.checked } : item,
+    );
+
+    console.log(listItems);
+    setItems(listItems);
+    localStorage.setItem("shopping-list", JSON.stringify(listItems));
+  };
+
+  const handleDelete = (id) => {
+    //console.log(`key : ${id}`);
+
+    const listItems = items.filter(  (item) => item.id !== id   )
+    setItems(listItems);
+    localStorage.setItem("shopping-list", JSON.stringify(listItems));
+
+  };
 
   return (
     <>
       <Header title = "To Do List" />
       <Content 
-
+      handleCheck = {handleCheck}
+      handleDelete = {handleDelete}
       items = {items}
-      setItems = {setItems}
+      
       
       />    
       <Footer totalItems = {items.length}/>
