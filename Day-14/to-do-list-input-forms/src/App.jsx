@@ -5,49 +5,89 @@ import Footer from "./Footer";
 import Header from "./Header";
 import { useState } from "react";
 
+
 function App() {
-   const [items, setItems] = useState([
-    { id: 1, checked: false, item: "Get some milk" },
-    { id: 2, checked: false, item: "Need Bread" },
-    { id: 3, checked: true, item: "Grab some eggs too" },
-    { id: 4, checked: true, item: "Grab some eggs too" },
-    { id: 5, checked: false, item: "Grab some eggs too" },
-    { id: 6, checked: true, item: "Grab some eggs too" },
-  ]);
+  
+  const [items, setItems] = useState(JSON.parse(localStorage.getItem('shopping-list')));
+  /*
+  const [items, setItems] = useState([
+  { id: 1, checked: false, item: "Buy some milk" },
+  { id: 2, checked: false, item: "Pick up fresh bread" },
+  { id: 3, checked: true, item: "Buy a dozen eggs" },
+  { id: 4, checked: true, item: "Clean the kitchen" },
+  { id: 5, checked: false, item: "Pay the electricity bill" },
+  { id: 6, checked: true, item: "Water the plants" },
+  { id: 7, checked: false, item: "Pick up laundry" },
+  { id: 8, checked: false, item: "Book a dentist appointment" },
+  { id: 9, checked: true, item: "Reply to pending emails" },
+  { id: 10, checked: false, item: "Go for a 30-minute walk" },
+  { id: 11, checked: false, item: "Prepare dinner" },
+  { id: 12, checked: true, item: "Organize the study desk" },
+  { id: 13, checked: false, item: "Complete React assignment" },
+  { id: 14, checked: false, item: "Push project to GitHub" },
+  { id: 15, checked: true, item: "Read 10 pages of a book" },
+]);
+*/
+  const [newItem, setNewItem] = useState("");
+
+
+const setAndSaveItems = (newItems) => {
+ setItems(newItems);
+    localStorage.setItem("shopping-list", JSON.stringify(newItems));
+}
+
+
+  const addItem = (item) => {
+    const id = items.length ? items[items.length - 1].id + 1 : 1;
+    const myNewItem = { id, checked: false, item };
+    const listItems = [...items, myNewItem];
+    setAndSaveItems(listItems)
+  };
 
   const handleCheck = (id) => {
     //console.log(`key : ${id}`);
-
     const listItems = items.map((item) =>
       item.id === id ? { ...item, checked: !item.checked } : item,
     );
 
     console.log(listItems);
-    setItems(listItems);
-    localStorage.setItem("shopping-list", JSON.stringify(listItems));
+   setAndSaveItems(listItems)
   };
 
   const handleDelete = (id) => {
     //console.log(`key : ${id}`);
 
-    const listItems = items.filter(  (item) => item.id !== id   )
-    setItems(listItems);
-    localStorage.setItem("shopping-list", JSON.stringify(listItems));
-
+    const listItems = items.filter((item) => item.id !== id);
+   setAndSaveItems(listItems)
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    //console.log('Submit')
+    //console.log(newItem)
+
+    //Add Item
+
+    if (!newItem) return;
+    addItem(newItem);
+
+    setNewItem('');
+  };
   return (
     <>
-      <Header title = "To Do List" />
-      <AddItem/>
-      <Content 
-      handleCheck = {handleCheck}
-      handleDelete = {handleDelete}
-      items = {items}
-      
-      
-      />    
-      <Footer totalItems = {items.length}/>
+      <Header title="To Do List" />
+      <AddItem
+        newItem={newItem}
+        setNewItem={setNewItem}
+        handleSubmit={handleSubmit}
+      />
+   
+      <Content
+        handleCheck={handleCheck}
+        handleDelete={handleDelete}
+        items={items}
+      />
+      <Footer totalItems={items.length} />
     </>
   );
 }

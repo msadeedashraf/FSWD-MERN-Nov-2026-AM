@@ -74,3 +74,9 @@ Pickup the code from Day-06 jobzila and use the map to display the jobs
     "description": "We are hiring a DevOps Engineer with experience in Docker, Kubernetes, GitHub Actions, Linux, and CI/CD pipelines to automate software deployment."
   }
 ]
+
+- Add job search 
+
+
+
+
