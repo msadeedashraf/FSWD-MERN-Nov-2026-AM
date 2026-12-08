@@ -77,6 +77,10 @@ Pickup the code from Day-06 jobzila and use the map to display the jobs
 
 - Add job search 
 
+- Add the jobs.json
+
+
+
 
 
 
