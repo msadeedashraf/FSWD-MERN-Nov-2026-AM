@@ -95,3 +95,6 @@ npm create vite@latest hello-world
 >--create a folder data and create list.json file in that folder
 > npx json-server -p 3500 -w .\data\list.json
 >
+
+## NPM for Json Server
+[json-server](https://www.npmjs.com/package/json-server)
