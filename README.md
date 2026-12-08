@@ -98,3 +98,108 @@ npm create vite@latest hello-world
 
 ## NPM for Json Server
 [json-server](https://www.npmjs.com/package/json-server)
+
+- Install
+```
+npm install json-server
+```
+- Usage
+- Create a list.json or list.json5 file
+
+```
+
+{
+  "$schema": "./node_modules/json-server/schema.json",
+  "list": 
+  [
+  {
+    "id": 1,
+    "checked": false,
+    "item": "Buy some milk"
+  },
+  {
+    "id": 2,
+    "checked": false,
+    "item": "Pick up fresh bread"
+  },
+  {
+    "id": 3,
+    "checked": true,
+    "item": "Buy a dozen eggs"
+  },
+  {
+    "id": 4,
+    "checked": true,
+    "item": "Clean the kitchen"
+  },
+  {
+    "id": 5,
+    "checked": false,
+    "item": "Pay the electricity bill"
+  },
+  {
+    "id": 6,
+    "checked": true,
+    "item": "Water the plants"
+  },
+  {
+    "id": 7,
+    "checked": false,
+    "item": "Pick up laundry"
+  },
+  {
+    "id": 8,
+    "checked": false,
+    "item": "Book a dentist appointment"
+  },
+  {
+    "id": 9,
+    "checked": true,
+    "item": "Reply to pending emails"
+  },
+  {
+    "id": 10,
+    "checked": false,
+    "item": "Go for a 30-minute walk"
+  },
+  {
+    "id": 11,
+    "checked": false,
+    "item": "Prepare dinner"
+  },
+  {
+    "id": 12,
+    "checked": true,
+    "item": "Organize the study desk"
+  },
+  {
+    "id": 13,
+    "checked": false,
+    "item": "Complete React assignment"
+  },
+  {
+    "id": 14,
+    "checked": false,
+    "item": "Push project to GitHub"
+  },
+  {
+    "id": 15,
+    "checked": true,
+    "item": "Read 10 pages of a book"
+  }
+]
+}
+```
+
+- Start JSON Server
+
+```
+npx json-server db.json
+```
+
+- This starts the server at http://localhost:3000. You should see:
+
+```
+JSON Server started on PORT :3000
+http://localhost:3000
+```
