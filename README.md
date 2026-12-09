@@ -194,7 +194,7 @@ npm install json-server
 - Start JSON Server
 
 ```
-npx json-server db.json
+npx json-server list.json
 ```
 
 - This starts the server at http://localhost:3000. You should see:
