@@ -7,8 +7,11 @@ import { useState, useEffect } from "react";
 import SearchItem from "./SearchItem";
 
 function App() {
+  
+  
   const API_URL = "http://localhost:3000/list";
 
+  //const [items, setItems] = useState(JSON.parse(localStorage.getItem('shoppinglist')))
   const [items, setItems] = useState([]);
 
   const [fetchError, setFetchError] = useState(null);

@@ -203,3 +203,12 @@ npx json-server list.json
 JSON Server started on PORT :3000
 http://localhost:3000
 ```
+
+
+## HTTP Status Codes
+
+[HTTP Response Status Codes](https://www.w3schools.com/tags/ref_httpmessages.asp)
+
+[HTTP Request Methods](https://www.w3schools.com/tags/ref_httpmethods.asp)
+
+[HTTP Request Methods – Get vs Put vs Post](https://www.freecodecamp.org/news/http-request-methods-explained/)
