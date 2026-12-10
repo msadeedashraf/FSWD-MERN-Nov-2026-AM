@@ -73,12 +73,12 @@
     },
     {
       "id": 15,
-      "checked": true,
+      "checked": false,
       "item": "Read 10 pages of a book"
     },
     {
       "id": 16,
-      "checked": false,
+      "checked": true,
       "item": "eggs"
     }
   ]
