@@ -203,6 +203,20 @@ npx json-server list.json
 JSON Server started on PORT :3000
 http://localhost:3000
 ```
+ 
+ 
+ ```
+ //Important the latest version of the json-server doesn't support the numeric id 
+
+  //npm list json-server
+  //npm uninstall json-server
+  //So revert to json-server@0.17.4 version
+  //npm install json-server@0.17.4 --save-dev
+  //npx json-server --watch list.json --port 3000
+ ``` 
+  
+
+
 
 
 ## HTTP Status Codes

@@ -52,19 +52,48 @@ function App() {
     
   }, []);
 
+  /*
   useEffect(() => {
     //console.log('inside useEffect')
     localStorage.setItem("shopping-list", JSON.stringify(items));
   }, [items]);
 
+  */
   //console.log('After useEffect')
 
-  const addItem = (item) => {
-    const id = items.length ? items[items.length - 1].id + 1 : 1;
+  //Important the latest version of the json-server doesn't support the numeric id 
+
+  //npm list json-server
+  //npm uninstall json-server
+  //So revert to json-server@0.17.4 version
+  //npm install json-server@0.17.4 --save-dev
+  //npx json-server --watch list.json --port 3000
+
+
+  const addItem = async (item) => {
+    const id = items.length ?  Number(items[items.length - 1].id) + 1 : 1;
+
+    // const id = items.length
+    //   ? String(Math.max(...items.map(item => Number(item.id))) + 1)
+    //   : "1";
+
     const myNewItem = { id, checked: false, item };
     const listItems = [...items, myNewItem];
-  //Add in the list  
     setItems(listItems);
+    //Add in the list  
+    
+    const postOptions = {
+      method: 'POST',
+      headers : {  
+        'Content-Type' : 'application/json'
+      },
+      body : JSON.stringify(myNewItem)      
+    }
+    const result = await apiRequest(API_URL,postOptions )
+
+    if (result) setFetchError(result)
+
+
   };
   const handleCheck = (id) => {
     //console.log(`key : ${id}`);
