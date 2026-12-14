@@ -121,12 +121,20 @@ function App() {
 
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     //console.log(`key : ${id}`);
 
     const listItems = items.filter((item) => item.id !== id);
-    //Update the List
     setItems(listItems);
+    //Delete the List item
+    const deleteOptions = { method:'DELETE'}
+    const reqURL = `${API_URL}/${id}`
+    const result = await apiRequest(reqURL,deleteOptions )
+
+    if (result) setFetchError(result)
+
+
+
   };
 
   const handleSubmit = (e) => {

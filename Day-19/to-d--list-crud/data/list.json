@@ -2,33 +2,23 @@
   "$schema": "./node_modules/json-server/schema.json",
   "list": [
     {
-      "id": 1,
-      "checked": false,
-      "item": "Buy some milk"
-    },
-    {
       "id": 2,
       "checked": false,
       "item": "Pick up fresh bread"
     },
     {
       "id": 3,
-      "checked": true,
+      "checked": false,
       "item": "Buy a dozen eggs"
     },
     {
-      "id": 4,
-      "checked": true,
-      "item": "Clean the kitchen"
-    },
-    {
       "id": 5,
-      "checked": false,
+      "checked": true,
       "item": "Pay the electricity bill"
     },
     {
       "id": 6,
-      "checked": true,
+      "checked": false,
       "item": "Water the plants"
     },
     {
@@ -80,6 +70,16 @@
       "id": 16,
       "checked": true,
       "item": "eggs"
+    },
+    {
+      "id": 17,
+      "checked": false,
+      "item": "mangoes"
+    },
+    {
+      "id": 18,
+      "checked": false,
+      "item": "Book"
     }
   ]
 }

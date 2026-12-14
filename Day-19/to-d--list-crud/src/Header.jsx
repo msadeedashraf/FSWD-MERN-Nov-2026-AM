@@ -6,7 +6,7 @@ const Header = ({title}) => {
   return (
    
     <header >
-        <h1>{title} Fetch API</h1>       
+        <h1>{title} CRUD</h1>       
 
     </header>
   )
